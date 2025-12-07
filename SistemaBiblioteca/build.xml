@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- You may freely edit this file. See commented blocks below for -->
+<!-- some examples of how to customize the build. -->
+<!-- (If you delete it and reopen the project it will be recreated.) -->
+<!-- By default, it uses the properties file project.properties -->
+<!-- and the file common.xml in the IDE's bin directory. -->
+<!-- Do not use the following two lines on NetBeans 6.9 and earlier to stay with the older encoding: -->
+<!-- <project name="SistemaBiblioteca" default="default" basedir="."> -->
+<project name="SistemaBiblioteca" default="default" basedir="." xmlns:j2seproject1="http://www.netbeans.org/ns/j2se-project/1" xmlns:j2seproject3="http://www.netbeans.org/ns/j2se-project/3">
+    <description>Builds, tests, and runs the project SistemaBiblioteca.</description>
+    <import file="nbproject/build-impl.xml"/>
+<property name="javac.target" value="24" />
+    <!--
+
+    There exist several targets which you can override and customize:
+
+      -pre-init:                 called before initialization of project properties
+      -post-init:                called after initialization of project properties
+      -pre-compile:              called before mass compiling of sources
+      -post-compile:             called after mass compiling of sources
+      -pre-compile-single:       called before compiling single file
+      -post-compile-single:      called after compiling single file
+      -pre-dist:                 called before packaging
+      -post-dist:                called after packaging
+      -pre-run:                  called before execution
+      -post-run:                 called after execution
+      -pre-clean:                called before cleaning build products
+      -post-clean:               called after cleaning build products
+
+    (For more information consult the project file 'nbproject/build-impl.xml'.)
+
+    -->
+</project>

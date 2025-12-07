@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+*** GENERATED FROM project.xml ***
+*** DO NOT EDIT! ***
+
+This file was generated from xml file that contains project information
+such as classpath etc. and is used by IDE to operate on the project.
+It contains only XML data and if you want to customize the build
+process you should use build.xml file.
+
+-->
+<project xmlns:j2seproject1="http://www.netbeans.org/ns/j2se-project/1" xmlns:j2seproject3="http://www.netbeans.org/ns/j2se-project/3" basedir=".." default="default" name="SistemaBiblioteca-impl">
+    <import file="ant-deploy.xml"/>
+    <target name="default" depends="dist,javadoc"/>
+    <target name="dist" depends="jar"/>
+    <target name="clean" depends="clean-impl,clean-libs"/>
+    <target name="clean-impl">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+    <target name="clean-libs">
+        <delete file="${dist.dir}/${ant.project.name}.jar"/>
+    </target>
+    <target name="compile" depends="init,compile-single"/>
+    <target name="compile-single" depends="init">
+        <mkdir dir="${build.dir}/classes"/>
+        <javac destdir="${build.dir}/classes" encoding="${source.encoding}" source="${javac.source}" target="${javac.target}" debug="${javac.debug}" deprecation="${javac.deprecation}" fork="${javac.fork}" includeantruntime="false">
+            <src path="${src.dir}"/>
+            <classpath refid="run.classpath"/>
+        </javac>
+    </target>
+    <target name="jar" depends="compile">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.dir}/${ant.project.name}.jar" basedir="${build.dir}/classes">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+    <target name="run" depends="jar">
+        <java classname="${main.class}" fork="true">
+            <classpath>
+                <pathelement location="${dist.dir}/${ant.project.name}.jar"/>
+                <path refid="run.classpath"/>
+            </classpath>
+        </java>
+    </target>
+    <target name="javadoc" depends="compile">
+        <javadoc destdir="${dist.dir}/javadoc" sourcepath="${src.dir}" packagenames="*">
+            <classpath refid="run.classpath"/>
+        </javadoc>
+    </target>
+    <target name="init">
+        <mkdir dir="${build.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+        <property file="nbproject/project.properties"/>
+        <path id="run.classpath">
+            <pathelement location="${build.dir}/classes"/>
+            <fileset dir="lib">
+                <include name="*.jar"/>
+            </fileset>
+        </path>
+    </target>
+</project>
